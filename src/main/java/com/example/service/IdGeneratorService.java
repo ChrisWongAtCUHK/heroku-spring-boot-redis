@@ -1,4 +1,4 @@
-package com.heroku.java.service;
+package com.example.service;
 
 import org.springframework.data.redis.support.atomic.RedisAtomicLong;
 import org.springframework.data.redis.connection.RedisConnectionFactory;

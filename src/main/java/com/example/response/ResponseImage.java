@@ -1,4 +1,4 @@
-package com.heroku.java.response;
+package com.example.response;
 
 public class ResponseImage {
 	private String name;

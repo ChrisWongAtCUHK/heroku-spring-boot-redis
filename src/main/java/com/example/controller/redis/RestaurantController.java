@@ -1,4 +1,4 @@
-package com.heroku.java.controller.redis;
+package com.example.controller.redis;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.heroku.java.model.Restaurant;
-import com.heroku.java.repository.RestaurantRespository;
-import com.heroku.java.service.IdGeneratorService;
+import com.example.model.Restaurant;
+import com.example.repository.RestaurantRespository;
+import com.example.service.IdGeneratorService;
 
 @RestController
 @RequestMapping("/redis/restaurants")

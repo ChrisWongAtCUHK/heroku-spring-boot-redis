@@ -1,4 +1,4 @@
-package com.heroku.java;
+package com.example;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,10 +11,10 @@ import com.redis.om.spring.annotations.EnableRedisDocumentRepositories;
 import java.util.Map;
 
 @SpringBootApplication
-@EntityScan(basePackages = {"com.heroku.java.models"}) 
+@EntityScan(basePackages = { "com.example.models" })
 @Controller
 @EnableRedisDocumentRepositories
-public class GettingStartedApplication {
+public class MainApplication {
     @GetMapping("/")
     public String index(Map<String, Object> model) {
         model.put("message", "This is a test");
@@ -22,6 +22,6 @@ public class GettingStartedApplication {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(GettingStartedApplication.class, args);
+        SpringApplication.run(MainApplication.class, args);
     }
 }

@@ -1,8 +1,8 @@
-package com.heroku.java.repository;
+package com.example.repository;
 
 import org.springframework.stereotype.Repository;
 
-import com.heroku.java.model.Restaurant;
+import com.example.model.Restaurant;
 import com.redis.om.spring.repository.RedisDocumentRepository;
 
 @Repository
