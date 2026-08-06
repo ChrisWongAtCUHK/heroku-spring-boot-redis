@@ -1,5 +1,9 @@
 package com.example.controller.redis;
 
+import java.io.Reader;
+import java.lang.reflect.Type;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +20,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.model.Restaurant;
 import com.example.repository.RestaurantRespository;
 import com.example.service.IdGeneratorService;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 @RestController
 @RequestMapping("/redis/restaurants")
@@ -98,5 +104,39 @@ public class RestaurantController {
       return e.getMessage();
     }
     return "Restaurant " + id + " is deleted.";
+  }
+
+  /**
+   * Load the sample data to Redis
+   * curl -X POST http://localhost:5000/redis/restaurants/init
+   * 
+   * @return
+   */
+  @PostMapping("init")
+  public List<Restaurant> initRestaurants() {
+    List<Restaurant> restaurants = new ArrayList<>();
+    try {
+      // 1. Create a Reader for the file
+      Reader reader = Files.newBufferedReader(Paths
+          .get("redis", "sample_restaurant.json"));
+
+      // 2. Define the target type using TypeToken
+      Type listType = new TypeToken<List<Restaurant>>() {
+      }.getType();
+
+      // 3. Deserialize into the List
+      restaurants = new Gson().fromJson(reader, listType);
+
+      restaurants.forEach(restaurant -> {
+        restaurant.setId(idGeneratorService.generateId());
+      });
+      restaurantRespository.saveAll(restaurants);
+
+      // Close reader
+      reader.close();
+    } catch (Exception ex) {
+      ex.printStackTrace();
+    }
+    return restaurants;
   }
 }
